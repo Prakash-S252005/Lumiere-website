@@ -54,12 +54,10 @@ a{text-decoration:none;color:inherit}
 button{cursor:pointer;font-family:var(--font-body)}
 h1,h2,h3,h4{font-family:var(--font-display)}
 
-/* ===== SCROLLBAR ===== */
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:var(--beige)}
 ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
 
-/* ===== UTILITIES ===== */
 .container{max-width:1280px;margin:0 auto;padding:0 24px}
 .section{padding:90px 0}
 .section-alt{background:var(--section-alt)}
@@ -75,7 +73,7 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .btn-dark{background:var(--off-black);color:var(--white)}
 .btn-dark:hover{background:var(--gold);transform:translateY(-1px)}
 
-/* ===== NAVBAR ===== */
+/* NAVBAR */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,169,110,0.12);transition:all 0.4s}
 .navbar.scrolled{padding:14px 0;box-shadow:0 4px 30px rgba(0,0,0,0.08)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -99,12 +97,21 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .mobile-menu a{font-family:var(--font-display);font-size:2.2rem;font-weight:300;color:var(--off-black);border-bottom:1px solid var(--beige-dark);padding:16px 0;transition:color 0.3s}
 .mobile-menu a:hover{color:var(--gold)}
 
-/* ===== HERO ===== */
+/* HERO */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--off-black)}
 .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0A0A0A 0%,#2A1F0E 40%,#1A1208 100%)}
 .hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:30px 30px}
 .hero-glow{position:absolute;top:-20%;right:-10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(201,169,110,0.12) 0%,transparent 70%);pointer-events:none}
-.hero-content{position:relative;z-index:2;max-width:720px}
+
+/* Hero real image collage */
+.hero-img-collage{position:absolute;right:0;top:0;bottom:0;width:45%;overflow:hidden;display:flex;gap:4px}
+.hero-img-col{flex:1;display:flex;flex-direction:column;gap:4px}
+.hero-img-col:nth-child(2){margin-top:60px}
+.hero-img-item{flex:1;overflow:hidden;min-height:200px}
+.hero-img-item img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7) saturate(0.9);transition:filter 0.4s}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to right, #0A0A0A 25%, rgba(10,10,10,0.6) 60%, rgba(10,10,10,0.1) 100%)}
+
+.hero-content{position:relative;z-index:2;max-width:680px}
 .hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(201,169,110,0.4);border-radius:100px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;animation:fadeUp 0.8s both}
 .hero-title{font-size:clamp(3rem,7vw,6rem);font-weight:300;line-height:1;color:var(--white);margin-bottom:12px;animation:fadeUp 0.8s 0.1s both}
 .hero-title em{font-style:italic;color:var(--gold)}
@@ -126,36 +133,41 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideLeft{from{opacity:0;transform:translate(30px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
 
-/* ===== MARQUEE ===== */
+/* MARQUEE */
 .marquee-section{padding:20px 0;background:var(--gold);overflow:hidden}
 .marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 25s linear infinite}
 .marquee-item{font-family:var(--font-display);font-size:1.1rem;font-weight:300;font-style:italic;color:var(--white);padding:0 40px;opacity:0.9}
 .marquee-dot{color:var(--white);opacity:0.5;margin:0 -10px}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-/* ===== SERVICES ===== */
+/* SERVICES */
 .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5px;margin-top:60px;border:1.5px solid var(--beige-dark)}
-.service-card{background:var(--card-bg);padding:36px 32px;transition:all 0.4s var(--transition);position:relative;overflow:hidden;cursor:pointer;border:none}
-.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s var(--transition)}
-.service-card:hover{background:var(--off-black)}
+.service-card{background:var(--card-bg);padding:0;transition:all 0.4s var(--transition);position:relative;overflow:hidden;cursor:pointer;border:none}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s var(--transition);z-index:2}
 .service-card:hover::before{transform:scaleX(1)}
+.service-card:hover .service-info{background:var(--off-black)}
 .service-card:hover .service-name,.service-card:hover .service-desc,.service-card:hover .service-duration{color:rgba(253,252,250,0.8)}
 .service-card:hover .service-price{color:var(--gold)}
-.service-card:hover .service-icon{color:var(--gold)}
-.service-icon{font-size:2rem;margin-bottom:20px;color:var(--gold);transition:color 0.4s}
-.service-popular{position:absolute;top:20px;right:20px;background:var(--gold);color:var(--white);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:100px}
+.service-img{width:100%;height:200px;overflow:hidden;position:relative}
+.service-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--transition)}
+.service-card:hover .service-img img{transform:scale(1.08)}
+.service-info{padding:28px 28px 24px;transition:background 0.4s}
+.service-popular{position:absolute;top:16px;right:16px;background:var(--gold);color:var(--white);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:100px;z-index:2}
 .service-name{font-family:var(--font-display);font-size:1.4rem;font-weight:400;margin-bottom:10px;transition:color 0.4s}
 .service-desc{font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:20px;transition:color 0.4s}
 .service-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .service-price{font-family:var(--font-display);font-size:1.6rem;font-weight:300;color:var(--off-black);transition:color 0.4s}
 .service-duration{font-size:12px;color:var(--text-muted);transition:color 0.4s}
 
-/* ===== COMBO OFFERS ===== */
+/* COMBO OFFERS */
 .combos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:60px}
-.combo-card{background:var(--card-bg);border:1px solid var(--beige-dark);border-radius:4px;padding:32px;position:relative;overflow:hidden;transition:all 0.4s;box-shadow:var(--shadow)}
+.combo-card{background:var(--card-bg);border:1px solid var(--beige-dark);border-radius:4px;overflow:hidden;position:relative;transition:all 0.4s;box-shadow:var(--shadow)}
 .combo-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.12)}
-.combo-badge{position:absolute;top:0;right:24px;background:var(--gold);color:var(--white);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:0 0 8px 8px;font-weight:600}
-.combo-emoji{font-size:2.5rem;margin-bottom:16px}
+.combo-badge{position:absolute;top:0;right:24px;background:var(--gold);color:var(--white);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 16px;border-radius:0 0 8px 8px;font-weight:600;z-index:2}
+.combo-img{width:100%;height:180px;overflow:hidden;position:relative}
+.combo-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.combo-card:hover .combo-img img{transform:scale(1.07)}
+.combo-body{padding:24px 28px 28px}
 .combo-name{font-family:var(--font-display);font-size:1.4rem;font-weight:400;margin-bottom:10px}
 .combo-items{font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.8}
 .combo-pricing{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
@@ -164,20 +176,20 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .combo-timer{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--warning);margin-bottom:20px;font-weight:500}
 .combo-timer::before{content:'⏱';font-size:14px}
 
-/* ===== GALLERY ===== */
+/* GALLERY */
 .gallery-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
 .filter-btn{padding:8px 20px;border:1px solid var(--beige-dark);border-radius:100px;font-size:12px;letter-spacing:1px;text-transform:uppercase;background:transparent;color:var(--text-muted);transition:all 0.3s;cursor:pointer}
 .filter-btn.active,.filter-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--white)}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .gallery-item{position:relative;overflow:hidden;border-radius:4px;cursor:pointer;aspect-ratio:3/4;background:var(--beige-dark)}
-.gallery-img-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:3rem;transition:transform 0.5s var(--transition)}
-.gallery-item:hover .gallery-img-placeholder{transform:scale(1.05)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--transition)}
+.gallery-item:hover img{transform:scale(1.07)}
 .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.9) 0%,transparent 60%);opacity:0;transition:opacity 0.4s;display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
 .gallery-item:hover .gallery-overlay{opacity:1}
 .gallery-style-name{font-family:var(--font-display);font-size:1.2rem;color:var(--white);margin-bottom:4px}
 .gallery-style-tag{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
 
-/* ===== BOOKING ===== */
+/* BOOKING */
 .booking-section{background:var(--off-black);padding:90px 0}
 .booking-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
 .booking-info .section-title,.booking-info .tag,.booking-info .section-sub{color:var(--white)}
@@ -185,7 +197,8 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .stylist-cards{display:flex;flex-direction:column;gap:12px;margin-top:32px}
 .stylist-card{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;cursor:pointer;transition:all 0.3s}
 .stylist-card.selected,.stylist-card:hover{border-color:var(--gold);background:rgba(201,169,110,0.08)}
-.stylist-avatar{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.stylist-avatar{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.stylist-avatar img{width:100%;height:100%;object-fit:cover}
 .stylist-name{font-size:15px;font-weight:500;color:var(--white)}
 .stylist-spec{font-size:12px;color:var(--text-muted);margin-top:2px}
 .stylist-rating{font-size:12px;color:var(--gold);margin-top:2px}
@@ -209,28 +222,32 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .price-row:last-child{border:none;font-weight:500;font-size:16px;padding-top:12px}
 .price-row .amount{font-family:var(--font-display);font-size:1.2rem;color:var(--gold)}
 
-/* ===== TESTIMONIALS ===== */
+/* TESTIMONIALS */
 .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:60px}
 .testimonial-card{background:var(--card-bg);border:1px solid var(--beige-dark);border-radius:8px;padding:32px;position:relative}
 .testimonial-card::before{content:'"';position:absolute;top:20px;right:24px;font-family:var(--font-display);font-size:5rem;color:var(--gold);opacity:0.15;line-height:1}
 .testimonial-stars{color:var(--gold);font-size:14px;margin-bottom:16px;letter-spacing:3px}
 .testimonial-text{font-family:var(--font-display);font-size:1.05rem;font-weight:300;font-style:italic;line-height:1.7;color:var(--off-black);margin-bottom:24px}
 .testimonial-author{display:flex;align-items:center;gap:14px}
-.testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.testimonial-avatar img{width:100%;height:100%;object-fit:cover}
 .testimonial-name{font-size:14px;font-weight:500}
 .testimonial-meta{font-size:12px;color:var(--text-muted);margin-top:2px}
 
-/* ===== BEFORE AFTER ===== */
+/* BEFORE AFTER */
 .before-after{margin-top:60px;position:relative;border-radius:12px;overflow:hidden;max-width:800px;margin-left:auto;margin-right:auto}
-.ba-container{position:relative;height:480px;overflow:hidden;cursor:col-resize;user-select:none;background:var(--beige-dark)}
-.ba-side{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-size:4rem}
-.ba-before{left:0;right:50%;background:linear-gradient(135deg,#E8D5B0,#C9A96E)}
-.ba-after{left:50%;right:0;background:linear-gradient(135deg,#1A1814,#0A0A0A)}
-.ba-label{font-family:var(--font-display);font-size:1.4rem;font-weight:300;color:var(--white);letter-spacing:2px;text-transform:uppercase}
+.ba-container{position:relative;height:480px;overflow:hidden;cursor:col-resize;user-select:none}
+.ba-side{position:absolute;top:0;bottom:0;overflow:hidden}
+.ba-before{left:0;right:50%}
+.ba-after{left:50%;right:0}
+.ba-before img,.ba-after img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before-label,.ba-after-label{position:absolute;bottom:20px;font-family:var(--font-display);font-size:1.2rem;font-weight:300;color:var(--white);letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,0.5);padding:6px 16px;border-radius:100px;backdrop-filter:blur(6px)}
+.ba-before-label{left:16px}
+.ba-after-label{right:16px}
 .ba-divider{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--white);z-index:3;transform:translateX(-50%)}
 .ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:var(--white);border-radius:50%;z-index:4;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 20px rgba(0,0,0,0.3);cursor:col-resize}
 
-/* ===== LOYALTY ===== */
+/* LOYALTY */
 .loyalty-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
 .loyalty-card{border-radius:12px;padding:40px 32px;text-align:center;position:relative;overflow:hidden;transition:transform 0.4s}
 .loyalty-card:hover{transform:translateY(-8px)}
@@ -244,11 +261,12 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .loyalty-features li{font-size:13px;color:rgba(255,255,255,0.9);padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
 .loyalty-features li::before{content:'✓  '}
 
-/* ===== DASHBOARD ===== */
+/* DASHBOARD */
 .dashboard{background:var(--section-alt);padding:90px 0}
 .dashboard-grid{display:grid;grid-template-columns:280px 1fr;gap:32px;margin-top:60px}
 .dash-sidebar{background:var(--card-bg);border:1px solid var(--beige-dark);border-radius:12px;padding:32px;height:fit-content}
-.dash-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 16px}
+.dash-avatar{width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 16px;background:var(--gold)}
+.dash-avatar img{width:100%;height:100%;object-fit:cover}
 .dash-name{font-family:var(--font-display);font-size:1.4rem;text-align:center;margin-bottom:4px}
 .dash-points{text-align:center;font-size:13px;color:var(--gold);font-weight:500;margin-bottom:28px}
 .dash-nav{list-style:none;display:flex;flex-direction:column;gap:4px}
@@ -274,14 +292,16 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .stat-box-num{font-family:var(--font-display);font-size:2.2rem;font-weight:300;color:var(--gold)}
 .stat-box-label{font-size:12px;color:var(--text-muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
 
-/* ===== ADMIN ===== */
+/* ADMIN */
 .admin{background:var(--off-black);padding:90px 0}
 .admin .section-title,.admin .tag{color:var(--white)}
 .admin .section-sub{color:rgba(253,252,250,0.5)}
 .admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:60px}
-.admin-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:28px;transition:all 0.4s}
+.admin-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:28px;transition:all 0.4s;overflow:hidden}
 .admin-card:hover{background:rgba(201,169,110,0.08);border-color:rgba(201,169,110,0.3);transform:translateY(-4px)}
-.admin-icon{font-size:2rem;margin-bottom:16px}
+.admin-card-img{width:100%;height:120px;overflow:hidden;border-radius:8px;margin-bottom:16px}
+.admin-card-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.7);transition:filter 0.3s}
+.admin-card:hover .admin-card-img img{filter:brightness(0.9)}
 .admin-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(253,252,250,0.4);margin-bottom:8px}
 .admin-value{font-family:var(--font-display);font-size:2.4rem;font-weight:300;color:var(--white)}
 .admin-change{font-size:12px;color:var(--success);margin-top:6px}
@@ -290,26 +310,28 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .mini-bar.highlight{background:var(--gold)}
 .mini-bar:hover{background:var(--gold)}
 
-/* ===== CONTACT ===== */
+/* CONTACT */
 .contact-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
 .contact-info{display:flex;flex-direction:column;gap:28px;margin-top:40px}
 .contact-item{display:flex;gap:16px}
 .contact-icon{width:48px;height:48px;border:1px solid var(--beige-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:var(--gold)}
 .contact-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
 .contact-value{font-size:15px;font-weight:500}
-.map-placeholder{background:var(--beige-dark);border-radius:12px;height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:3rem;color:var(--text-muted);margin-top:40px;border:1px solid var(--beige-dark)}
-.map-text{font-size:14px;color:var(--text-muted)}
+.map-placeholder{background:var(--beige-dark);border-radius:12px;height:380px;overflow:hidden;margin-top:40px;position:relative}
+.map-placeholder img{width:100%;height:100%;object-fit:cover}
+.map-placeholder-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,10,10,0.45);backdrop-filter:blur(2px)}
+.map-text{font-size:14px;color:var(--white);text-align:center}
 .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .hour-item{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--beige-dark)}
 .hour-closed{color:var(--danger)}
 
-/* ===== CTA BANNER ===== */
+/* CTA BANNER */
 .cta-banner{background:linear-gradient(135deg,var(--gold-dark) 0%,var(--gold) 50%,#E8D5B0 100%);padding:70px 0;text-align:center}
 .cta-banner h2{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:var(--white);margin-bottom:12px}
 .cta-banner p{font-size:1.1rem;color:rgba(255,255,255,0.8);margin-bottom:32px}
 .cta-discount{display:inline-block;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.5);border-radius:100px;padding:8px 24px;font-family:var(--font-display);font-size:1.8rem;font-weight:600;color:var(--white);margin-bottom:24px}
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 .footer{background:var(--off-black);padding:60px 0 30px;color:rgba(253,252,250,0.6)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px}
 .footer-logo{font-family:var(--font-display);font-size:2rem;font-weight:600;letter-spacing:3px;color:var(--white);margin-bottom:16px}
@@ -325,7 +347,7 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
 .footer-bottom span{color:var(--gold)}
 
-/* ===== MODALS ===== */
+/* MODALS */
 .modal-overlay{position:fixed;inset:0;background:rgba(10,10,10,0.8);backdrop-filter:blur(8px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s}
 .modal-overlay.open{opacity:1;pointer-events:all}
 .modal{background:var(--white);border-radius:12px;padding:40px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(0.95);transition:transform 0.3s;position:relative}
@@ -334,8 +356,10 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .modal-close:hover{border-color:var(--gold);color:var(--gold)}
 .modal-title{font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin-bottom:8px}
 .modal-sub{font-size:13px;color:var(--text-muted);margin-bottom:28px}
+.modal-img{width:100%;height:220px;border-radius:8px;overflow:hidden;margin-bottom:24px}
+.modal-img img{width:100%;height:100%;object-fit:cover}
 
-/* ===== NOTIFICATION TOAST ===== */
+/* TOAST */
 .toast-container{position:fixed;top:90px;right:20px;z-index:3000;display:flex;flex-direction:column;gap:12px;pointer-events:none}
 .toast{background:var(--white);border:1px solid var(--beige-dark);border-left:4px solid var(--gold);border-radius:8px;padding:16px 20px;box-shadow:var(--shadow);min-width:280px;max-width:340px;pointer-events:all;display:flex;align-items:flex-start;gap:12px;animation:slideToast 0.4s var(--transition)}
 .toast.success{border-left-color:var(--success)}
@@ -347,24 +371,27 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .toast-close{font-size:16px;color:var(--text-muted);cursor:pointer;margin-left:8px;flex-shrink:0}
 @keyframes slideToast{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 
-/* ===== GIFT CARD ===== */
+/* GIFT CARD */
 .gift-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-top:60px}
-.gift-card{border-radius:16px;padding:36px;background:linear-gradient(135deg,var(--off-black),#2A1F0E);position:relative;overflow:hidden;transition:transform 0.4s;cursor:pointer}
+.gift-card{border-radius:16px;overflow:hidden;position:relative;transition:transform 0.4s;cursor:pointer}
 .gift-card:hover{transform:translateY(-8px) rotate(-1deg)}
-.gift-card::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,0.2) 0%,transparent 70%)}
+.gift-card-bg{position:relative;width:100%;height:100%;background:linear-gradient(135deg,var(--off-black),#2A1F0E)}
+.gift-card-bg-img{position:absolute;inset:0;opacity:0.25}
+.gift-card-bg-img img{width:100%;height:100%;object-fit:cover}
+.gift-card-content{position:relative;z-index:2;padding:32px}
 .gift-card-logo{font-family:var(--font-display);font-size:1.2rem;letter-spacing:2px;color:var(--gold);margin-bottom:32px}
 .gift-card-amount{font-family:var(--font-display);font-size:3rem;font-weight:300;color:var(--white);margin-bottom:8px}
 .gift-card-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:32px}
 .gift-card-chip{width:48px;height:36px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:6px;margin-bottom:16px}
 .gift-card-number{font-size:13px;letter-spacing:4px;color:rgba(255,255,255,0.4)}
 
-/* ===== SECTION NAV ===== */
+/* PAGE NAV */
 .page-nav{display:flex;overflow-x:auto;gap:0;border-bottom:1px solid var(--beige-dark);margin-bottom:0;-webkit-overflow-scrolling:touch}
 .page-nav::-webkit-scrollbar{height:0}
 .page-tab{padding:18px 28px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border:none;background:transparent;cursor:pointer;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all 0.3s;font-family:var(--font-body)}
 .page-tab.active,.page-tab:hover{color:var(--gold);border-bottom-color:var(--gold)}
 
-/* ===== AI FEATURE ===== */
+/* AI SECTION */
 .ai-section{background:linear-gradient(135deg,var(--off-black),#1A1208);padding:90px 0;text-align:center}
 .ai-section .section-title,.ai-section .tag{color:var(--white)}
 .ai-section .section-sub{color:rgba(253,252,250,0.5);margin:0 auto 40px}
@@ -374,30 +401,47 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .ai-upload-text{font-family:var(--font-display);font-size:1.2rem;color:var(--white);margin-bottom:8px}
 .ai-upload-sub{font-size:13px;color:rgba(255,255,255,0.4)}
 .ai-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;max-width:700px;margin:0 auto}
-.ai-result-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s}
+.ai-result-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s}
 .ai-result-card:hover{border-color:var(--gold);background:rgba(201,169,110,0.1)}
-.ai-result-emoji{font-size:2.5rem;margin-bottom:10px}
+.ai-result-img{width:100%;height:120px;overflow:hidden}
+.ai-result-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.ai-result-card:hover .ai-result-img img{transform:scale(1.08)}
+.ai-result-body{padding:14px}
 .ai-result-name{font-size:13px;color:var(--white);margin-bottom:4px}
 .ai-result-match{font-size:11px;color:var(--gold)}
 
-/* ===== PAYMENT ===== */
+/* PAYMENT */
 .payment-methods{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .payment-chip{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--beige-dark);border-radius:8px;font-size:13px;cursor:pointer;transition:all 0.3s;background:transparent}
 .payment-chip:hover,.payment-chip.selected{border-color:var(--gold);color:var(--gold)}
 .payment-icon{font-size:1.1rem}
 
-/* ===== RESPONSIVE ===== */
+/* WHATSAPP */
+.whatsapp-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:900;cursor:pointer;transition:all 0.3s;text-decoration:none;overflow:hidden}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.6)}
+.whatsapp-float img{width:32px;height:32px;object-fit:contain;filter:brightness(10)}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.7s var(--transition)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* RESPONSIVE */
 @media(max-width:1024px){
   .booking-inner{grid-template-columns:1fr}
   .contact-inner{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
   .loyalty-cards{grid-template-columns:1fr}
   .dashboard-grid{grid-template-columns:1fr}
+  .hero-img-collage{width:50%}
 }
 @media(max-width:768px){
   .nav-links{display:none}
   .hamburger{display:flex}
-  .hero-slots{display:none}
+  .hero-img-collage{display:none}
+  .hero-img-overlay{background:linear-gradient(to right,#0A0A0A 40%,rgba(10,10,10,0.85) 100%)}
   .hero-stats{gap:24px}
   .hero-stat-num{font-size:1.8rem}
   .footer-grid{grid-template-columns:1fr}
@@ -415,17 +459,6 @@ h1,h2,h3,h4{font-family:var(--font-display)}
   .stats-row{grid-template-columns:1fr}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-/* ===== SCROLL ANIMATION ===== */
-.reveal{opacity:0;transform:translateY(40px);transition:all 0.7s var(--transition)}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-delay-1{transition-delay:0.1s}
-.reveal-delay-2{transition-delay:0.2s}
-.reveal-delay-3{transition-delay:0.3s}
-
-/* Whatsapp floating */
-.whatsapp-float{position:fixed;bottom:28px;right:28px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,0.4);z-index:900;cursor:pointer;transition:all 0.3s;text-decoration:none}
-.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.6)}
 </style>
 </head>
 <body>
@@ -434,7 +467,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 <div class="toast-container" id="toastContainer"></div>
 
 <!-- WHATSAPP -->
-<a class="whatsapp-float" href="#" onclick="showToast('WhatsApp','Opening WhatsApp chat...','💬','success');return false" title="Chat on WhatsApp">💬</a>
+<a class="whatsapp-float" href="#" onclick="showToast('WhatsApp','Opening WhatsApp chat...','💬','success');return false" title="Chat on WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -472,11 +507,33 @@ h1,h2,h3,h4{font-family:var(--font-display)}
   <a href="#contact" onclick="closeMobile()">Contact</a>
 </div>
 
-<!-- ===== HOME / HERO ===== -->
+<!-- ===== HERO ===== -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="hero-pattern"></div>
   <div class="hero-glow"></div>
+
+  <!-- Real image collage on the right -->
+  <div class="hero-img-collage">
+    <div class="hero-img-col">
+      <div class="hero-img-item">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80" alt="Men's haircut" loading="lazy">
+      </div>
+      <div class="hero-img-item">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=80" alt="Salon styling" loading="lazy">
+      </div>
+    </div>
+    <div class="hero-img-col">
+      <div class="hero-img-item">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80" alt="Hair coloring" loading="lazy">
+      </div>
+      <div class="hero-img-item">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=400&q=80" alt="Beard grooming" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="hero-img-overlay"></div>
+
   <div class="container">
     <div class="hero-content">
       <div class="hero-badge">✦ Premium Unisex Salon & Spa</div>
@@ -553,101 +610,147 @@ h1,h2,h3,h4{font-family:var(--font-display)}
     </div>
 
     <div class="services-grid" id="servicesGrid">
+
       <div class="service-card reveal" data-cat="hair">
         <div class="service-popular">Popular</div>
-        <div class="service-icon">✂️</div>
-        <div class="service-name">Men's Haircut</div>
-        <div class="service-desc">Precision cut tailored to your face shape, finished with styling product for the perfect look.</div>
-        <div class="service-meta">
-          <div class="service-price">₹499</div>
-          <div class="service-duration">⏱ 45 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Men's Haircut" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Men\'s Haircut','₹499')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Men's Haircut</div>
+          <div class="service-desc">Precision cut tailored to your face shape, finished with styling product for the perfect look.</div>
+          <div class="service-meta">
+            <div class="service-price">₹499</div>
+            <div class="service-duration">⏱ 45 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Men\'s Haircut','₹499')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal reveal-delay-1" data-cat="hair">
-        <div class="service-icon">💇‍♀️</div>
-        <div class="service-name">Women's Haircut</div>
-        <div class="service-desc">Expert cut with blow-dry styling. Consultation included to find your perfect style.</div>
-        <div class="service-meta">
-          <div class="service-price">₹799</div>
-          <div class="service-duration">⏱ 60 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Women's Haircut" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Women\'s Haircut','₹799')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Women's Haircut</div>
+          <div class="service-desc">Expert cut with blow-dry styling. Consultation included to find your perfect style.</div>
+          <div class="service-meta">
+            <div class="service-price">₹799</div>
+            <div class="service-duration">⏱ 60 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Women\'s Haircut','₹799')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal reveal-delay-2" data-cat="hair">
-        <div class="service-icon">🧒</div>
-        <div class="service-name">Kids Haircut</div>
-        <div class="service-desc">Gentle, fun haircuts for children in a relaxed and friendly environment.</div>
-        <div class="service-meta">
-          <div class="service-price">₹299</div>
-          <div class="service-duration">⏱ 30 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&q=80" alt="Kids Haircut" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Kids Haircut','₹299')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Kids Haircut</div>
+          <div class="service-desc">Gentle, fun haircuts for children in a relaxed and friendly environment.</div>
+          <div class="service-meta">
+            <div class="service-price">₹299</div>
+            <div class="service-duration">⏱ 30 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Kids Haircut','₹299')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal" data-cat="color">
         <div class="service-popular">Trending</div>
-        <div class="service-icon">🎨</div>
-        <div class="service-name">Hair Coloring</div>
-        <div class="service-desc">Full color, highlights, balayage & ombre with premium international brands.</div>
-        <div class="service-meta">
-          <div class="service-price">₹1,999</div>
-          <div class="service-duration">⏱ 120 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Hair Coloring" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Hair Coloring','₹1,999')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Hair Coloring</div>
+          <div class="service-desc">Full color, highlights, balayage & ombre with premium international brands.</div>
+          <div class="service-meta">
+            <div class="service-price">₹1,999</div>
+            <div class="service-duration">⏱ 120 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Hair Coloring','₹1,999')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal reveal-delay-1" data-cat="beard">
-        <div class="service-icon">🧔</div>
-        <div class="service-name">Beard Styling</div>
-        <div class="service-desc">Expert beard shaping, trimming and grooming with hot towel treatment.</div>
-        <div class="service-meta">
-          <div class="service-price">₹349</div>
-          <div class="service-duration">⏱ 30 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80" alt="Beard Styling" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Beard Styling','₹349')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Beard Styling</div>
+          <div class="service-desc">Expert beard shaping, trimming and grooming with hot towel treatment.</div>
+          <div class="service-meta">
+            <div class="service-price">₹349</div>
+            <div class="service-duration">⏱ 30 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Beard Styling','₹349')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal reveal-delay-2" data-cat="facial">
-        <div class="service-icon">✨</div>
-        <div class="service-name">Facial & Skin Care</div>
-        <div class="service-desc">Deep cleansing facial with premium serums for glowing, healthy skin.</div>
-        <div class="service-meta">
-          <div class="service-price">₹1,199</div>
-          <div class="service-duration">⏱ 75 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Facial & Skin Care" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Facial & Skin Care','₹1,199')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Facial & Skin Care</div>
+          <div class="service-desc">Deep cleansing facial with premium serums for glowing, healthy skin.</div>
+          <div class="service-meta">
+            <div class="service-price">₹1,199</div>
+            <div class="service-duration">⏱ 75 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Facial & Skin Care','₹1,199')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal" data-cat="spa">
         <div class="service-popular">Premium</div>
-        <div class="service-icon">🧖</div>
-        <div class="service-name">Spa & Massage</div>
-        <div class="service-desc">Full body relaxation massage with aromatic oils in a serene environment.</div>
-        <div class="service-meta">
-          <div class="service-price">₹2,499</div>
-          <div class="service-duration">⏱ 90 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt="Spa & Massage" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Spa & Massage','₹2,499')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Spa & Massage</div>
+          <div class="service-desc">Full body relaxation massage with aromatic oils in a serene environment.</div>
+          <div class="service-meta">
+            <div class="service-price">₹2,499</div>
+            <div class="service-duration">⏱ 90 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Spa & Massage','₹2,499')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal reveal-delay-1" data-cat="bridal">
         <div class="service-popular">Special</div>
-        <div class="service-icon">👰</div>
-        <div class="service-name">Bridal Package</div>
-        <div class="service-desc">Complete bridal beauty — hair, makeup, mehendi and skin prep for your special day.</div>
-        <div class="service-meta">
-          <div class="service-price">₹14,999</div>
-          <div class="service-duration">⏱ 360 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1519657337289-077653f724ed?w=600&q=80" alt="Bridal Package" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Bridal Package','₹14,999')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Bridal Package</div>
+          <div class="service-desc">Complete bridal beauty — hair, makeup, mehendi and skin prep for your special day.</div>
+          <div class="service-meta">
+            <div class="service-price">₹14,999</div>
+            <div class="service-duration">⏱ 360 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Bridal Package','₹14,999')">Book Now</button>
+        </div>
       </div>
+
       <div class="service-card reveal reveal-delay-2" data-cat="treatment">
         <div class="service-popular">Best Seller</div>
-        <div class="service-icon">💆‍♀️</div>
-        <div class="service-name">Keratin Treatment</div>
-        <div class="service-desc">Professional keratin smoothening for frizz-free, silky smooth hair for months.</div>
-        <div class="service-meta">
-          <div class="service-price">₹3,999</div>
-          <div class="service-duration">⏱ 180 min</div>
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80" alt="Keratin Treatment" loading="lazy">
         </div>
-        <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Keratin Treatment','₹3,999')">Book Now</button>
+        <div class="service-info">
+          <div class="service-name">Keratin Treatment</div>
+          <div class="service-desc">Professional keratin smoothening for frizz-free, silky smooth hair for months.</div>
+          <div class="service-meta">
+            <div class="service-price">₹3,999</div>
+            <div class="service-duration">⏱ 180 min</div>
+          </div>
+          <button class="btn btn-gold" style="font-size:11px;padding:10px 20px" onclick="openBookingFor('Keratin Treatment','₹3,999')">Book Now</button>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -659,66 +762,92 @@ h1,h2,h3,h4{font-family:var(--font-display)}
     <h2 class="section-title reveal">Combo Offers &<br>Exclusive Deals</h2>
     <p class="section-sub reveal">Save big with our curated service bundles, designed for complete grooming experiences.</p>
     <div class="combos-grid">
+
       <div class="combo-card reveal">
         <div class="combo-badge">Save 30%</div>
-        <div class="combo-emoji">✂️🧔</div>
-        <div class="combo-name">Grooming Duo</div>
-        <div class="combo-items">Haircut + Beard Trim + Hot Towel</div>
-        <div class="combo-pricing">
-          <span class="combo-new">₹699</span>
-          <span class="combo-old">₹999</span>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&q=80" alt="Grooming Duo" loading="lazy">
         </div>
-        <div class="combo-timer">Ends in 2d 14h 32m</div>
-        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Grooming Duo','₹699')">Book This Offer</button>
+        <div class="combo-body">
+          <div class="combo-name">Grooming Duo</div>
+          <div class="combo-items">Haircut + Beard Trim + Hot Towel</div>
+          <div class="combo-pricing">
+            <span class="combo-new">₹699</span>
+            <span class="combo-old">₹999</span>
+          </div>
+          <div class="combo-timer">Ends in 2d 14h 32m</div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Grooming Duo','₹699')">Book This Offer</button>
+        </div>
       </div>
+
       <div class="combo-card reveal reveal-delay-1">
         <div class="combo-badge">Save 25%</div>
-        <div class="combo-emoji">✂️✨</div>
-        <div class="combo-name">Refresh & Glow</div>
-        <div class="combo-items">Haircut + Deep Facial + Head Massage</div>
-        <div class="combo-pricing">
-          <span class="combo-new">₹1,299</span>
-          <span class="combo-old">₹1,749</span>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80" alt="Refresh & Glow" loading="lazy">
         </div>
-        <div class="combo-timer">Ends in 5d 8h 10m</div>
-        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Refresh & Glow','₹1,299')">Book This Offer</button>
+        <div class="combo-body">
+          <div class="combo-name">Refresh & Glow</div>
+          <div class="combo-items">Haircut + Deep Facial + Head Massage</div>
+          <div class="combo-pricing">
+            <span class="combo-new">₹1,299</span>
+            <span class="combo-old">₹1,749</span>
+          </div>
+          <div class="combo-timer">Ends in 5d 8h 10m</div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Refresh & Glow','₹1,299')">Book This Offer</button>
+        </div>
       </div>
+
       <div class="combo-card reveal reveal-delay-2">
         <div class="combo-badge">Save 35%</div>
-        <div class="combo-emoji">💆‍♀️✂️</div>
-        <div class="combo-name">Spa & Style</div>
-        <div class="combo-items">Hair Spa + Haircut + Blowdry</div>
-        <div class="combo-pricing">
-          <span class="combo-new">₹1,799</span>
-          <span class="combo-old">₹2,799</span>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=500&q=80" alt="Spa & Style" loading="lazy">
         </div>
-        <div class="combo-timer">Ends in 1d 22h 45m</div>
-        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Spa & Style','₹1,799')">Book This Offer</button>
+        <div class="combo-body">
+          <div class="combo-name">Spa & Style</div>
+          <div class="combo-items">Hair Spa + Haircut + Blowdry</div>
+          <div class="combo-pricing">
+            <span class="combo-new">₹1,799</span>
+            <span class="combo-old">₹2,799</span>
+          </div>
+          <div class="combo-timer">Ends in 1d 22h 45m</div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Spa & Style','₹1,799')">Book This Offer</button>
+        </div>
       </div>
+
       <div class="combo-card reveal">
         <div class="combo-badge">Premium</div>
-        <div class="combo-emoji">🤵</div>
-        <div class="combo-name">Groom Wedding</div>
-        <div class="combo-items">Haircut + Beard + Facial + Skin Treatment</div>
-        <div class="combo-pricing">
-          <span class="combo-new">₹3,999</span>
-          <span class="combo-old">₹5,999</span>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1621605815971-3db8a4fd7c52?w=500&q=80" alt="Groom Wedding" loading="lazy">
         </div>
-        <div class="combo-timer">Limited availability</div>
-        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Groom Wedding','₹3,999')">Book This Offer</button>
+        <div class="combo-body">
+          <div class="combo-name">Groom Wedding</div>
+          <div class="combo-items">Haircut + Beard + Facial + Skin Treatment</div>
+          <div class="combo-pricing">
+            <span class="combo-new">₹3,999</span>
+            <span class="combo-old">₹5,999</span>
+          </div>
+          <div class="combo-timer">Limited availability</div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Groom Wedding','₹3,999')">Book This Offer</button>
+        </div>
       </div>
+
       <div class="combo-card reveal reveal-delay-1">
         <div class="combo-badge">Save 40%</div>
-        <div class="combo-emoji">👰💅</div>
-        <div class="combo-name">Bridal Beauty</div>
-        <div class="combo-items">Bridal Hair + Makeup + Mehendi + Facial</div>
-        <div class="combo-pricing">
-          <span class="combo-new">₹9,999</span>
-          <span class="combo-old">₹16,999</span>
+        <div class="combo-img">
+          <img src="https://images.unsplash.com/photo-1519657337289-077653f724ed?w=500&q=80" alt="Bridal Beauty" loading="lazy">
         </div>
-        <div class="combo-timer">Book 2 weeks in advance</div>
-        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Bridal Beauty','₹9,999')">Book This Offer</button>
+        <div class="combo-body">
+          <div class="combo-name">Bridal Beauty</div>
+          <div class="combo-items">Bridal Hair + Makeup + Mehendi + Facial</div>
+          <div class="combo-pricing">
+            <span class="combo-new">₹9,999</span>
+            <span class="combo-old">₹16,999</span>
+          </div>
+          <div class="combo-timer">Book 2 weeks in advance</div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="openBookingFor('Bridal Beauty','₹9,999')">Book This Offer</button>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -740,38 +869,47 @@ h1,h2,h3,h4{font-family:var(--font-display)}
     </div>
 
     <div class="gallery-grid" id="galleryGrid">
-      <div class="gallery-item reveal" data-gcat="mens" onclick="openStyleModal('Textured Fade','Oval, Square','Arjun (Senior)','₹699')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#C9A96E30,#C9A96E60)">💈<span style="font-size:1rem;color:var(--text-muted)">Textured Fade</span></div>
+
+      <div class="gallery-item reveal" data-gcat="mens" onclick="openStyleModal('Textured Fade','Oval, Square','Arjun (Senior)','₹699','https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80" alt="Textured Fade" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Textured Fade</div><div class="gallery-style-tag">Men's · Popular</div></div>
       </div>
-      <div class="gallery-item reveal reveal-delay-1" data-gcat="womens" onclick="openStyleModal('Beachy Waves','All face shapes','Priya (Expert)','₹899')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#E8D5B060,#C9A96E40)">🌊<span style="font-size:1rem;color:var(--text-muted)">Beachy Waves</span></div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-gcat="womens" onclick="openStyleModal('Beachy Waves','All face shapes','Priya (Expert)','₹899','https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=80" alt="Beachy Waves" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Beachy Waves</div><div class="gallery-style-tag">Women's · Trending</div></div>
       </div>
-      <div class="gallery-item reveal reveal-delay-2" data-gcat="beard" onclick="openStyleModal('Viking Beard','All','Rahul (Specialist)','₹449')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#1A181460,#2A1F0E80)">🧔<span style="font-size:1rem;color:rgba(253,252,250,0.7)">Viking Beard</span></div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-gcat="beard" onclick="openStyleModal('Viking Beard','All','Rahul (Specialist)','₹449','https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=400&q=80" alt="Viking Beard" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Viking Beard</div><div class="gallery-style-tag">Beard · Bold</div></div>
       </div>
-      <div class="gallery-item reveal" data-gcat="bridal" onclick="openStyleModal('Floral Updo','Oval, Heart','Meera (Bridal Expert)','₹2,499')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#E8D5B080,#C9A96E50)">💐<span style="font-size:1rem;color:var(--text-muted)">Floral Updo</span></div>
+
+      <div class="gallery-item reveal" data-gcat="bridal" onclick="openStyleModal('Floral Updo','Oval, Heart','Meera (Bridal Expert)','₹2,499','https://images.unsplash.com/photo-1519657337289-077653f724ed?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1519657337289-077653f724ed?w=400&q=80" alt="Floral Updo" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Floral Updo</div><div class="gallery-style-tag">Bridal · Elegant</div></div>
       </div>
-      <div class="gallery-item reveal reveal-delay-1" data-gcat="color" onclick="openStyleModal('Balayage Ombré','All face shapes','Sneha (Color Expert)','₹2,999')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#9B7A4260,#C9A96E80)">🎨<span style="font-size:1rem;color:var(--white)">Balayage Ombré</span></div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-gcat="color" onclick="openStyleModal('Balayage Ombré','All face shapes','Sneha (Color Expert)','₹2,999','https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80" alt="Balayage Ombré" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Balayage Ombré</div><div class="gallery-style-tag">Coloring · Premium</div></div>
       </div>
-      <div class="gallery-item reveal reveal-delay-2" data-gcat="mens" onclick="openStyleModal('Classic Pompadour','Oval, Round','Arjun (Senior)','₹599')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#0A0A0A60,#1A181480)">💼<span style="font-size:1rem;color:rgba(253,252,250,0.7)">Classic Pompadour</span></div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-gcat="mens" onclick="openStyleModal('Classic Pompadour','Oval, Round','Arjun (Senior)','₹599','https://images.unsplash.com/photo-1621605815971-3db8a4fd7c52?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1621605815971-3db8a4fd7c52?w=400&q=80" alt="Classic Pompadour" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Classic Pompadour</div><div class="gallery-style-tag">Men's · Classic</div></div>
       </div>
-      <div class="gallery-item reveal" data-gcat="womens" onclick="openStyleModal('Bob Cut','Round, Square','Priya (Expert)','₹799')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#EDE4D660,#E8D5B040)">✂️<span style="font-size:1rem;color:var(--text-muted)">Chic Bob Cut</span></div>
+
+      <div class="gallery-item reveal" data-gcat="womens" onclick="openStyleModal('Chic Bob Cut','Round, Square','Priya (Expert)','₹799','https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=400&q=80" alt="Chic Bob Cut" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Chic Bob Cut</div><div class="gallery-style-tag">Women's · Modern</div></div>
       </div>
-      <div class="gallery-item reveal reveal-delay-1" data-gcat="color" onclick="openStyleModal('Rose Gold Highlights','All','Sneha (Color Expert)','₹3,499')">
-        <div class="gallery-img-placeholder" style="background:linear-gradient(135deg,#E8A8B060,#C9A96E50)">🌹<span style="font-size:1rem;color:var(--text-muted)">Rose Gold</span></div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-gcat="color" onclick="openStyleModal('Rose Gold Highlights','All','Sneha (Color Expert)','₹3,499','https://images.unsplash.com/photo-1559599101-f09722fb4948?w=600&q=80')">
+        <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?w=400&q=80" alt="Rose Gold Highlights" loading="lazy">
         <div class="gallery-overlay"><div class="gallery-style-name">Rose Gold Highlights</div><div class="gallery-style-tag">Coloring · Hot</div></div>
       </div>
+
     </div>
   </div>
 </section>
@@ -785,12 +923,12 @@ h1,h2,h3,h4{font-family:var(--font-display)}
     <div class="before-after reveal">
       <div class="ba-container" id="baContainer">
         <div class="ba-side ba-before" id="baBefore">
-          <span>🪞</span>
-          <div class="ba-label" style="color:var(--off-black)">Before</div>
+          <img src="https://images.unsplash.com/photo-1593702288056-7cc4e10b3ade?w=800&q=80" alt="Before transformation" loading="lazy">
+          <div class="ba-before-label">Before</div>
         </div>
         <div class="ba-side ba-after" id="baAfter">
-          <span>✨</span>
-          <div class="ba-label">After</div>
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80" alt="After transformation" loading="lazy">
+          <div class="ba-after-label">After</div>
         </div>
         <div class="ba-divider" id="baDivider"></div>
         <div class="ba-handle" id="baHandle">⟺</div>
@@ -810,7 +948,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
         <h3 style="font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;color:rgba(253,252,250,0.4);margin-bottom:20px">Our Expert Stylists</h3>
         <div class="stylist-cards">
           <div class="stylist-card" id="stylist1" onclick="selectStylist('Arjun Kumar','Men\'s Hair, Beard',1)">
-            <div class="stylist-avatar">👨</div>
+            <div class="stylist-avatar">
+              <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=120&q=80" alt="Arjun Kumar" loading="lazy">
+            </div>
             <div>
               <div class="stylist-name">Arjun Kumar</div>
               <div class="stylist-spec">Men's Hair & Beard Specialist</div>
@@ -818,7 +958,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
             </div>
           </div>
           <div class="stylist-card" id="stylist2" onclick="selectStylist('Priya Sharma','Women\'s Cut & Styling',2)">
-            <div class="stylist-avatar">👩</div>
+            <div class="stylist-avatar">
+              <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=120&q=80" alt="Priya Sharma" loading="lazy">
+            </div>
             <div>
               <div class="stylist-name">Priya Sharma</div>
               <div class="stylist-spec">Women's Haircut & Styling</div>
@@ -826,7 +968,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
             </div>
           </div>
           <div class="stylist-card" id="stylist3" onclick="selectStylist('Sneha Iyer','Color & Treatments',3)">
-            <div class="stylist-avatar">🧑‍🎨</div>
+            <div class="stylist-avatar">
+              <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=120&q=80" alt="Sneha Iyer" loading="lazy">
+            </div>
             <div>
               <div class="stylist-name">Sneha Iyer</div>
               <div class="stylist-spec">Color Expert & Treatments</div>
@@ -928,7 +1072,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
         <div class="testimonial-stars">★★★★★</div>
         <div class="testimonial-text">"Absolutely transformed my look! Arjun is brilliant with scissors — the fade is perfect and my beard has never looked this sharp. Worth every rupee."</div>
         <div class="testimonial-author">
-          <div class="testimonial-avatar">👨</div>
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Rohit Mehta" loading="lazy">
+          </div>
           <div><div class="testimonial-name">Rohit Mehta</div><div class="testimonial-meta">Regular Client · Mumbai</div></div>
         </div>
       </div>
@@ -936,7 +1082,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
         <div class="testimonial-stars">★★★★★</div>
         <div class="testimonial-text">"Priya did my balayage and I get compliments every single day. The salon is beautiful, clean and the ambience feels like a luxury spa. Highly recommended!"</div>
         <div class="testimonial-author">
-          <div class="testimonial-avatar">👩</div>
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Ananya Kapoor" loading="lazy">
+          </div>
           <div><div class="testimonial-name">Ananya Kapoor</div><div class="testimonial-meta">Loyal Member · Delhi</div></div>
         </div>
       </div>
@@ -944,7 +1092,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
         <div class="testimonial-stars">★★★★★</div>
         <div class="testimonial-text">"Used their bridal package for my wedding. Sneha and the team made me look like a queen. The keratin treatment months before was also game-changing!"</div>
         <div class="testimonial-author">
-          <div class="testimonial-avatar">👰</div>
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=100&q=80" alt="Pooja Singh" loading="lazy">
+          </div>
           <div><div class="testimonial-name">Pooja Singh</div><div class="testimonial-meta">Bridal Client · Bangalore</div></div>
         </div>
       </div>
@@ -967,24 +1117,40 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 
     <div class="ai-results reveal" id="aiResults" style="display:none">
       <div class="ai-result-card" onclick="openBookingFor('Textured Fade','₹599')">
-        <div class="ai-result-emoji">💈</div>
-        <div class="ai-result-name">Textured Fade</div>
-        <div class="ai-result-match">98% Match</div>
+        <div class="ai-result-img">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=300&q=80" alt="Textured Fade" loading="lazy">
+        </div>
+        <div class="ai-result-body">
+          <div class="ai-result-name">Textured Fade</div>
+          <div class="ai-result-match">98% Match</div>
+        </div>
       </div>
       <div class="ai-result-card" onclick="openBookingFor('Classic Pompadour','₹599')">
-        <div class="ai-result-emoji">💼</div>
-        <div class="ai-result-name">Pompadour</div>
-        <div class="ai-result-match">94% Match</div>
+        <div class="ai-result-img">
+          <img src="https://images.unsplash.com/photo-1621605815971-3db8a4fd7c52?w=300&q=80" alt="Pompadour" loading="lazy">
+        </div>
+        <div class="ai-result-body">
+          <div class="ai-result-name">Pompadour</div>
+          <div class="ai-result-match">94% Match</div>
+        </div>
       </div>
       <div class="ai-result-card" onclick="openBookingFor('Side Part','₹499')">
-        <div class="ai-result-emoji">✂️</div>
-        <div class="ai-result-name">Side Part</div>
-        <div class="ai-result-match">89% Match</div>
+        <div class="ai-result-img">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&q=80" alt="Side Part" loading="lazy">
+        </div>
+        <div class="ai-result-body">
+          <div class="ai-result-name">Side Part</div>
+          <div class="ai-result-match">89% Match</div>
+        </div>
       </div>
       <div class="ai-result-card" onclick="openBookingFor('Undercut','₹549')">
-        <div class="ai-result-emoji">🪒</div>
-        <div class="ai-result-name">Modern Undercut</div>
-        <div class="ai-result-match">85% Match</div>
+        <div class="ai-result-img">
+          <img src="https://images.unsplash.com/photo-1593702288056-7cc4e10b3ade?w=300&q=80" alt="Modern Undercut" loading="lazy">
+        </div>
+        <div class="ai-result-body">
+          <div class="ai-result-name">Modern Undercut</div>
+          <div class="ai-result-match">85% Match</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1047,7 +1213,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
     <h2 class="section-title reveal">User Dashboard</h2>
     <div class="dashboard-grid">
       <div class="dash-sidebar reveal">
-        <div class="dash-avatar">👤</div>
+        <div class="dash-avatar">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&q=80" alt="Vikram Nair" loading="lazy">
+        </div>
         <div class="dash-name">Vikram Nair</div>
         <div class="dash-points">🏆 420 Loyalty Points</div>
         <ul class="dash-nav">
@@ -1119,7 +1287,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
     
     <div class="admin-grid reveal">
       <div class="admin-card">
-        <div class="admin-icon">📅</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=80" alt="Bookings" loading="lazy">
+        </div>
         <div class="admin-label">Today's Bookings</div>
         <div class="admin-value">24</div>
         <div class="admin-change">↑ 6 more than yesterday</div>
@@ -1134,7 +1304,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
         </div>
       </div>
       <div class="admin-card">
-        <div class="admin-icon">💰</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=400&q=80" alt="Revenue" loading="lazy">
+        </div>
         <div class="admin-label">Today's Revenue</div>
         <div class="admin-value">₹32.4K</div>
         <div class="admin-change">↑ 12% vs last week</div>
@@ -1149,43 +1321,46 @@ h1,h2,h3,h4{font-family:var(--font-display)}
         </div>
       </div>
       <div class="admin-card">
-        <div class="admin-icon">👥</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80" alt="Staff" loading="lazy">
+        </div>
         <div class="admin-label">Active Staff</div>
         <div class="admin-value">8</div>
         <div class="admin-change">2 on leave today</div>
-        <div class="mini-chart">
-          <div class="mini-bar highlight" style="height:100%"></div>
-          <div class="mini-bar highlight" style="height:100%"></div>
-          <div class="mini-bar" style="height:30%;opacity:0.3"></div>
-          <div class="mini-bar highlight" style="height:100%"></div>
-          <div class="mini-bar highlight" style="height:100%"></div>
-          <div class="mini-bar" style="height:30%;opacity:0.3"></div>
-          <div class="mini-bar highlight" style="height:100%"></div>
-        </div>
       </div>
       <div class="admin-card">
-        <div class="admin-icon">⭐</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1519657337289-077653f724ed?w=400&q=80" alt="Rating" loading="lazy">
+        </div>
         <div class="admin-label">Avg Rating</div>
         <div class="admin-value">4.9</div>
         <div class="admin-change">↑ 0.1 from last month</div>
       </div>
       <div class="admin-card" onclick="showToast('Manage Services','Opening service management panel...','✂️','')">
-        <div class="admin-icon">✂️</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80" alt="Services" loading="lazy">
+        </div>
         <div class="admin-label">Manage Services</div>
         <div class="admin-value" style="font-size:1.2rem;margin-top:12px">Add / Edit / Remove</div>
       </div>
       <div class="admin-card" onclick="showToast('Staff','Opening staff management...','👤','')">
-        <div class="admin-icon">👤</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1621605815971-3db8a4fd7c52?w=400&q=80" alt="Staff Management" loading="lazy">
+        </div>
         <div class="admin-label">Manage Staff</div>
         <div class="admin-value" style="font-size:1.2rem;margin-top:12px">Schedules & Profiles</div>
       </div>
       <div class="admin-card" onclick="showToast('Gallery','Image upload panel opening...','📸','')">
-        <div class="admin-icon">📸</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=80" alt="Gallery" loading="lazy">
+        </div>
         <div class="admin-label">Gallery Upload</div>
         <div class="admin-value" style="font-size:1.2rem;margin-top:12px">Add Style Images</div>
       </div>
       <div class="admin-card" onclick="showToast('Analytics','Opening full analytics dashboard...','📊','')">
-        <div class="admin-icon">📊</div>
+        <div class="admin-card-img">
+          <img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=400&q=80" alt="Analytics" loading="lazy">
+        </div>
         <div class="admin-label">Analytics</div>
         <div class="admin-value" style="font-size:1.2rem;margin-top:12px">Insights & Reports</div>
       </div>
@@ -1200,27 +1375,52 @@ h1,h2,h3,h4{font-family:var(--font-display)}
     <h2 class="section-title reveal">Digital Gift Cards</h2>
     <p class="section-sub reveal">Give the gift of a luxurious salon experience. Instantly delivered, never expires.</p>
     <div class="gift-cards reveal" style="margin-top:60px">
+
       <div class="gift-card" onclick="showToast('Gift Card','₹500 gift card added to cart!','🎁','success')">
-        <div class="gift-card-logo">LUMIÈRE</div>
-        <div class="gift-card-amount">₹500</div>
-        <div class="gift-card-label">Gift Card</div>
-        <div class="gift-card-chip"></div>
-        <div class="gift-card-number">•••• •••• •••• 1234</div>
+        <div class="gift-card-bg">
+          <div class="gift-card-bg-img">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=60" alt="" loading="lazy">
+          </div>
+          <div class="gift-card-content">
+            <div class="gift-card-logo">LUMIÈRE</div>
+            <div class="gift-card-amount">₹500</div>
+            <div class="gift-card-label">Gift Card</div>
+            <div class="gift-card-chip"></div>
+            <div class="gift-card-number">•••• •••• •••• 1234</div>
+          </div>
+        </div>
       </div>
+
       <div class="gift-card" onclick="showToast('Gift Card','₹1000 gift card added to cart!','🎁','success')">
-        <div class="gift-card-logo">LUMIÈRE</div>
-        <div class="gift-card-amount">₹1,000</div>
-        <div class="gift-card-label">Gift Card</div>
-        <div class="gift-card-chip"></div>
-        <div class="gift-card-number">•••• •••• •••• 5678</div>
+        <div class="gift-card-bg">
+          <div class="gift-card-bg-img">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=60" alt="" loading="lazy">
+          </div>
+          <div class="gift-card-content">
+            <div class="gift-card-logo">LUMIÈRE</div>
+            <div class="gift-card-amount">₹1,000</div>
+            <div class="gift-card-label">Gift Card</div>
+            <div class="gift-card-chip"></div>
+            <div class="gift-card-number">•••• •••• •••• 5678</div>
+          </div>
+        </div>
       </div>
+
       <div class="gift-card" onclick="showToast('Gift Card','₹2000 gift card added to cart!','🎁','success')">
-        <div class="gift-card-logo">LUMIÈRE</div>
-        <div class="gift-card-amount">₹2,000</div>
-        <div class="gift-card-label">Gift Card</div>
-        <div class="gift-card-chip"></div>
-        <div class="gift-card-number">•••• •••• •••• 9012</div>
+        <div class="gift-card-bg">
+          <div class="gift-card-bg-img">
+            <img src="https://images.unsplash.com/photo-1519657337289-077653f724ed?w=400&q=60" alt="" loading="lazy">
+          </div>
+          <div class="gift-card-content">
+            <div class="gift-card-logo">LUMIÈRE</div>
+            <div class="gift-card-amount">₹2,000</div>
+            <div class="gift-card-label">Gift Card</div>
+            <div class="gift-card-chip"></div>
+            <div class="gift-card-number">•••• •••• •••• 9012</div>
+          </div>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -1279,9 +1479,11 @@ h1,h2,h3,h4{font-family:var(--font-display)}
       </div>
       <div class="reveal">
         <div class="map-placeholder">
-          <span>🗺️</span>
-          <div class="map-text">42, Linking Road, Bandra West, Mumbai</div>
-          <button class="btn btn-gold" style="font-size:12px" onclick="showToast('Maps','Opening Google Maps...','📍','')">Open in Google Maps</button>
+          <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=800&q=80" alt="Salon location" loading="lazy">
+          <div class="map-placeholder-overlay">
+            <div class="map-text">42, Linking Road, Bandra West, Mumbai</div>
+            <button class="btn btn-gold" style="font-size:12px" onclick="showToast('Maps','Opening Google Maps...','📍','')">Open in Google Maps</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1347,7 +1549,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 <div class="modal-overlay" id="styleModal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal('styleModal')">✕</button>
-    <div style="font-size:3rem;margin-bottom:16px" id="modalEmoji">💈</div>
+    <div class="modal-img">
+      <img id="modalImage" src="" alt="Hairstyle" loading="lazy">
+    </div>
     <h3 class="modal-title" id="modalStyleName">Style Name</h3>
     <p class="modal-sub" id="modalStyleSub">Details</p>
     <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
@@ -1404,7 +1608,6 @@ function closeMobile(){
   document.body.style.overflow='';
 }
 
-// ===== SCROLL TO =====
 function scrollToSection(id){
   document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
   closeMobile();
@@ -1483,15 +1686,13 @@ function filterGallery(cat,btn){
 }
 
 // ===== STYLE MODAL =====
-const emojis=['💈','🌊','🧔','💐','🎨','💼','✂️','🌹'];
-let emojiIdx=0;
-function openStyleModal(name,face,stylist,price){
+function openStyleModal(name,face,stylist,price,imgUrl){
+  document.getElementById('modalImage').src=imgUrl||'';
   document.getElementById('modalStyleName').textContent=name;
   document.getElementById('modalStyleSub').textContent='Premium salon style • Available to book now';
   document.getElementById('modalFaceShape').textContent=face;
   document.getElementById('modalStylist').textContent=stylist;
   document.getElementById('modalPrice').textContent=price;
-  document.getElementById('modalEmoji').textContent=emojis[emojiIdx++%emojis.length];
   document.getElementById('modalBookBtn').onclick=()=>{closeModal('styleModal');openBookingFor(name,price);};
   document.getElementById('styleModal').classList.add('open');
 }
@@ -1502,8 +1703,9 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click
 function simulateAIUpload(){
   showToast('AI Analyzing','Analyzing your face shape...','🤖','');
   setTimeout(()=>{
-    document.getElementById('aiResults').style.display='grid';
-    document.getElementById('aiResults').style.animation='fadeUp 0.6s both';
+    const r=document.getElementById('aiResults');
+    r.style.display='grid';
+    r.style.animation='fadeUp 0.6s both';
     showToast('AI Results','Found 4 perfect hairstyles for your face shape!','✨','success');
   },1800);
 }
@@ -1517,8 +1719,12 @@ function simulateAIUpload(){
   let dragging=false;
   function setPos(x){
     const rect=container.getBoundingClientRect();
-    let pct=Math.max(10,Math.min(90,((x-rect.left)/rect.width)*100));
+    let pct=Math.max(5,Math.min(95,((x-rect.left)/rect.width)*100));
+    before.style.left='0';
     before.style.right=(100-pct)+'%';
+    const afterEl=document.getElementById('baAfter');
+    afterEl.style.left=pct+'%';
+    afterEl.style.right='0';
     divider.style.left=pct+'%';
     handle.style.left=pct+'%';
   }
